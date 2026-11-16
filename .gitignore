@@ -1,0 +1,13 @@
+# Maven
+target/
+
+# Test reports
+allure-results/
+allure-report/
+test-output/
+
+# Logs
+*.log
+
+# IDE temporary files
+.metadata/

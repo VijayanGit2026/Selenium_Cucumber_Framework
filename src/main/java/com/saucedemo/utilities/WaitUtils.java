@@ -32,4 +32,9 @@ public class WaitUtils {
 
 		return getWait().until(ExpectedConditions.invisibilityOfElementLocated(locator));
 	}
+
+	public static boolean waitForTextToBe(By locator, String expectedText) {
+
+		return getWait().until(ExpectedConditions.textToBe(locator, expectedText));
+	}
 }

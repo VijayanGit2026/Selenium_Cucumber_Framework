@@ -2,6 +2,9 @@ package com.saucedemo.pages;
 // Objective: Manage checkout information elements, customer details entry, form submission and checkout validation.
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.TimeoutException;
+
+import com.saucedemo.utilities.WaitUtils;
 
 public class CheckoutPage extends BasePage {
 
@@ -22,8 +25,11 @@ public class CheckoutPage extends BasePage {
 
 	// Verify checkout information page
 	public boolean isCheckoutPageDisplayed() {
-
-		return getElementText(pageTitle).equals("Checkout: Your Information");
+		try {
+			return WaitUtils.waitForTextToBe(pageTitle, "Checkout: Your Information");
+		} catch (TimeoutException e) {
+			return false;
+		}
 	}
 
 	// Enter first name

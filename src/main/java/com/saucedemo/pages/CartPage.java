@@ -1,6 +1,9 @@
 package com.saucedemo.pages;
 // Objective: Manage shopping cart elements, product verification, item removal and checkout navigation.
 import org.openqa.selenium.By;
+import org.openqa.selenium.TimeoutException;
+
+import com.saucedemo.utilities.WaitUtils;
 
 public class CartPage extends BasePage {
 
@@ -19,7 +22,11 @@ public class CartPage extends BasePage {
 
 	// Verify shopping cart page
 	public boolean isCartPageDisplayed() {
-		return getElementText(pageTitle).equals("Your Cart");
+		try {
+			return WaitUtils.waitForTextToBe(pageTitle, "Your Cart");
+		} catch (TimeoutException e) {
+			return false;
+		}
 	}
 
 	// Verify cart item visibility

@@ -1,6 +1,9 @@
 package com.saucedemo.pages;
 // Objective: Manage checkout order summary, product verification, pricing details and final order submission.
 import org.openqa.selenium.By;
+import org.openqa.selenium.TimeoutException;
+
+import com.saucedemo.utilities.WaitUtils;
 
 public class CheckoutOverviewPage extends BasePage {
 
@@ -25,7 +28,11 @@ public class CheckoutOverviewPage extends BasePage {
 
 	// Verify checkout overview page
 	public boolean isOverviewPageDisplayed() {
-		return getElementText(pageTitle).equals("Checkout: Overview");
+		try {
+			return WaitUtils.waitForTextToBe(pageTitle, "Checkout: Overview");
+		} catch (TimeoutException e) {
+			return false;
+		}
 	}
 
 	// Verify product visibility

@@ -27,3 +27,22 @@ public class TestRunner extends AbstractTestNGCucumberTests {
         return super.scenarios();
     }
 }
+
+/*
+# Before running TestRunner in Eclipse:
+$env:JAVA_HOME = 'D:\Automation\Eclipse\eclipse\plugins\org.eclipse.justj.openjdk.hotspot.jre.full.win32.x86_64_25.0.5.v20261124-1128\jre'
+Set-Location D:\Automation\eclipse-workspace\Selenium_Cucumber_Framework
+if (-not (Test-Path .\allure-results)) {
+    New-Item -ItemType Directory -Path .\allure-results | Out-Null
+}
+Get-ChildItem .\allure-results -Force | Remove-Item -Recurse -Force
+if (Test-Path .\allure-report\history) {
+    Copy-Item .\allure-report\history .\allure-results\history -Recurse -Force
+}
+
+# Run TestRunner.java in Eclipse: Right-click -> Run As -> TestNG Test
+
+# After TestRunner passes:
+allure.cmd generate allure-results -o allure-report --clean
+allure.cmd open allure-report
+*/

@@ -1,6 +1,9 @@
 package com.saucedemo.pages;
 // Objective: Manage order completion confirmation, success message verification and navigation back to the products page.
 import org.openqa.selenium.By;
+import org.openqa.selenium.TimeoutException;
+
+import com.saucedemo.utilities.WaitUtils;
 
 public class CheckoutCompletePage extends BasePage {
 
@@ -15,7 +18,11 @@ public class CheckoutCompletePage extends BasePage {
 
 	// Verify checkout complete page
 	public boolean isCheckoutCompletePageDisplayed() {
-		return getElementText(pageTitle).equals("Checkout: Complete!");
+		try {
+			return WaitUtils.waitForTextToBe(pageTitle, "Checkout: Complete!");
+		} catch (TimeoutException e) {
+			return false;
+		}
 	}
 
 	// Retrieve order confirmation header
